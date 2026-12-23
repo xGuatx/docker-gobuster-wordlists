@@ -22,7 +22,7 @@ docker compose up -d --build
 
 | File | Description |
 |------|-------------|
-| `wordlist/common.txt` | Common paths and directories (~4600 entries) |
+| `wordlist/common.txt` | Common paths and directories (~220,000 entries) |
 | `wordlist/possible_words.txt` | Additional possible words |
 
 > **Note**: For larger wordlists, consider mounting [SecLists](https://github.com/danielmiessler/SecLists) as a volume.
@@ -47,14 +47,14 @@ docker compose run --rm gobuster gobuster dir \
 docker compose run --rm gobuster gobuster dir \
   -u http://target.com \
   -w /app/wordlist/common.txt \
-  -s "200,204,301,302,307,401,403"
+  -s "200,204,301,302,307,401,403" -b ""
 ```
 
 ### DNS Subdomain Enumeration
 
 ```bash
 docker compose run --rm gobuster gobuster dns \
-  -d target.com \
+  --domain target.com \
   -w /app/wordlist/common.txt
 ```
 
@@ -63,7 +63,8 @@ docker compose run --rm gobuster gobuster dns \
 ```bash
 docker compose run --rm gobuster gobuster vhost \
   -u http://target.com \
-  -w /app/wordlist/common.txt
+  -w /app/wordlist/common.txt \
+  --append-domain
 ```
 
 ## Configuration
